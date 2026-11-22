@@ -1220,7 +1220,7 @@
 
   // A new person doesn't have to "catch up" on rounds from before they joined:
   // they carry a starting turn count (m.startTurns) on top of whatever Past
-  // rounds show, set level with whoever has had the fewest turns.
+  // rounds show, set to the back of the queue (the group's highest count).
   function effectiveTurns(m, times){
     return (times[normName(m.name)] || 0) + (m.startTurns || 0);
   }
@@ -1228,14 +1228,15 @@
     var times = timesBroughtMap(rosterHistoryList);
     var others = whosInMembers.filter(function(m){ return m.id !== excludeId; });
     if(!others.length) return 0;
-    return Math.min.apply(null, others.map(function(m){ return effectiveTurns(m, times); }));
+    return Math.max.apply(null, others.map(function(m){ return effectiveTurns(m, times); }));
   }
   function rotationOrder(history){
     var last = lastBroughtMap(history);
     var times = timesBroughtMap(history);
     return whosInMembers.map(function(m, i){
       var k = normName(m.name);
-      return { m:m, idx:i, last: last[k] || '', times: effectiveTurns(m, times), start: m.startTurns || 0 };
+      // A newcomer who hasn't brought yet sorts behind people who have, at the same count.
+      return { m:m, idx:i, last: last[k] || (m.startTurns > 0 ? '9999-99-99' : ''), times: effectiveTurns(m, times), start: m.startTurns || 0 };
     }).sort(function(a,b){
       if(a.times !== b.times) return a.times - b.times;
       if(a.last !== b.last) return a.last < b.last ? -1 : 1;
@@ -1535,15 +1536,21 @@
   // Edit-mode control: a newcomer with no Past rounds can be set to start level
   // with the group; once set it shows what they count as, with a way to undo it.
   function levelControlHtml(m, turnsByName){
-    if(m.startTurns > 0){
-      return '<span class="rot-tag">counts as '+m.startTurns+(m.startTurns===1?' turn':' turns')+'</span>'+
-        '<button class="wi-level" data-id="'+m.id+'" data-level="0" type="button">Undo</button>';
+    var st = m.startTurns || 0;
+    var html = '';
+    // Fine-tune: add or remove extra turns on top of what Past rounds shows.
+    if(st > 0){
+      html += '<button class="wi-level" data-id="'+m.id+'" data-level="'+(st-1)+'" type="button" aria-label="One fewer turn" title="One fewer turn">\u2212</button>';
     }
+    html += '<span class="rot-tag" title="Extra turns added on top of Past rounds">'+(st>0?'+'+st:'+0')+'</span>'+
+      '<button class="wi-level" data-id="'+m.id+'" data-level="'+(st+1)+'" type="button" aria-label="One more turn" title="One more turn">+</button>';
+    // Quick fix: move to the back of the queue (level with the group's highest count).
     var lvl = levelStartTurns(m.id);
-    if(!turnsByName[normName(m.name)] && lvl > 0){
-      return '<button class="wi-level" data-id="'+m.id+'" data-level="'+lvl+'" type="button" title="Count as '+lvl+(lvl===1?' turn':' turns')+', level with the group">Start level</button>';
+    var needed = lvl - (turnsByName[normName(m.name)] || 0);
+    if(needed > 0 && needed !== st){
+      html += '<button class="wi-level" data-id="'+m.id+'" data-level="'+needed+'" type="button" title="Count as level with the group\u2019s highest, joining at the back of the queue">Back of queue</button>';
     }
-    return '';
+    return html;
   }
 
   function renderWhosInView(){
