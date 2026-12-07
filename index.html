@@ -591,6 +591,7 @@
 
 <footer></footer>
 
+<script src="beers.js"></script>
 <script>
 (function(){
   "use strict";
@@ -641,112 +642,16 @@
   };
 
   // ---------- Beer data (curated) ----------
-  var BEERS = {
-    US:{c:"United States",b:"Budweiser",s:"American Lager",br:"Anheuser-Busch",n:"The self-styled \u201cKing of Beers,\u201d brewed since 1876 and still the beer most Americans picture first."},
-    CA:{c:"Canada",b:"Labatt Blue",s:"Pale Lager",br:"Labatt",n:"A crisp, mild lager that's been a hockey-game staple since 1951."},
-    MX:{c:"Mexico",b:"Sol",s:"Pale Lager",br:"Heineken M\u00e9xico (Cuauht\u00e9moc Moctezuma)",n:"Brewed since 1899, a light golden lager usually served with salt and a wedge of lime \u2014 one of Mexico's biggest exports."},
-    BR:{c:"Brazil",b:"Brahma",s:"Pale Lager",br:"Ambev",n:"Founded in 1888, Brahma practically defines the Brazilian bar fridge."},
-    AR:{c:"Argentina",b:"Quilmes",s:"Pale Lager",br:"Quilmes",n:"Named after the town where it was first brewed in 1888; unofficial soundtrack to every asado."},
-    CL:{c:"Chile",b:"Cristal",s:"Pale Lager",br:"CCU",n:"Chile's best-seller since 1904, usually served ice-cold."},
-    CO:{c:"Colombia",b:"\u00c1guila",s:"Pale Lager",br:"Bavaria",n:"Light, golden, and named for the eagle on its label \u2014 Colombia's top-selling lager."},
-    PE:{c:"Peru",b:"Cristal",s:"Pale Lager",br:"Backus",n:"Peru's most popular beer, distinct from its Chilean namesake."},
-    VE:{c:"Venezuela",b:"Polar",s:"Pale Lager",br:"Empresas Polar",n:"So dominant that \u201cuna Polar\u201d is practically a synonym for beer in Venezuela."},
-    EC:{c:"Ecuador",b:"Pilsener",s:"Pale Lager",br:"Cervecer\u00eda Nacional",n:"A green-labeled staple since 1913, brewed in Guayaquil."},
-    BO:{c:"Bolivia",b:"Pace\u00f1a",s:"Pale Lager",br:"CBN",n:"Named for La Paz, this light lager is Bolivia's most recognized brand."},
-    PY:{c:"Paraguay",b:"Pilsen",s:"Pale Lager",br:"Cerveceria Paraguaya",n:"A light, easy-drinking lager that dominates Paraguayan asados."},
-    UY:{c:"Uruguay",b:"Pilsen",s:"Pale Lager",br:"FNC",n:"Uruguay's everyday lager, poured ice-cold at every parrilla."},
-    CU:{c:"Cuba",b:"Cristal",s:"Pale Lager",br:"Cervecer\u00eda Bucanero",n:"Cuba's lighter, more sessionable answer to its bolder cousin Bucanero."},
-    DO:{c:"Dominican Republic",b:"Presidente",s:"Pale Lager",br:"Cerveceria Nacional Dominicana",n:"Brewed since 1935, and about as close to a national symbol as a beer gets."},
-    JM:{c:"Jamaica",b:"Red Stripe",s:"Lager",br:"Desnoes & Geddes",n:"Brewed in Kingston since 1928 \u2014 \u201cHooray Beer!\u201d as the old slogan went."},
-    TT:{c:"Trinidad and Tobago",b:"Carib",s:"Pale Lager",br:"Carib Brewery",n:"The Caribbean's biggest brewery, headquartered in Trinidad since 1950."},
-    PA:{c:"Panama",b:"Balboa",s:"Pale Lager",br:"Cerveceria Nacional",n:"Named after the explorer, and Panama's classic beach lager."},
-    CR:{c:"Costa Rica",b:"Imperial",s:"Pale Lager",br:"Florida Ice & Farm",n:"That eagle logo is practically a national emblem in its own right."},
-    GT:{c:"Guatemala",b:"Gallo",s:"Pale Lager",br:"Cerveceria Centro Americana",n:"\u201cLa cerveza de Guatemala\u201d since 1896, named for the rooster on its label."},
-    HN:{c:"Honduras",b:"Salva Vida",s:"Pale Lager",br:"Cerveceria Hondure\u00f1a",n:"The name means \u201clifesaver\u201d \u2014 Honduras's most popular beer."},
-    SV:{c:"El Salvador",b:"Pilsener",s:"Pale Lager",br:"Industrias La Constancia",n:"A light, refreshing lager that's been El Salvador's default order for decades."},
-    NI:{c:"Nicaragua",b:"To\u00f1a",s:"Pale Lager",br:"Cerveceria de Nicaragua",n:"Nicaragua's homegrown favorite, named after a legendary local horse."},
-    PR:{c:"Puerto Rico",b:"Medalla",s:"Pale Lager",br:"Cervecer\u00eda India",n:"Light, gold, and inseparable from a Puerto Rican beach day."},
-
-    GB:{c:"United Kingdom",b:"Carling",s:"Lager",br:"Molson Coors",n:"Britain's best-selling lager by volume, a fixture of pub taps nationwide."},
-    IE:{c:"Ireland",b:"Guinness",s:"Dry Stout",br:"Guinness",n:"Brewed at St. James's Gate since 1759 \u2014 the pour itself is basically a ritual."},
-    DE:{c:"Germany",b:"Beck's",s:"Pilsner",br:"Beck's Brewery",n:"Brewed in Bremen since 1873, and one of Germany's best-known beer exports."},
-    BE:{c:"Belgium",b:"Stella Artois",s:"Pilsner",br:"AB InBev",n:"Brewed in Leuven since 1926, and Belgium's biggest global beer export."},
-    NL:{c:"Netherlands",b:"Hollandia",s:"Pale Lager",br:"Swinkels Family Brewers",n:"A mild, easy-drinking Dutch pale lager from the Bavaria breweries."},
-    FR:{c:"France",b:"Kronenbourg 1664",s:"Pale Lager",br:"Kronenbourg",n:"Alsace-brewed since 1664, and France's most exported beer."},
-    ES:{c:"Spain",b:"Estrella Damm",s:"Pale Lager",br:"Damm",n:"Brewed in Barcelona since 1876, a Mediterranean-style lager and a staple of Catalan tapas bars."},
-    PT:{c:"Portugal",b:"Super Bock",s:"Pale Lager",br:"Super Bock Group",n:"The stag's-head logo is everywhere \u2014 Portugal's favorite round."},
-    IT:{c:"Italy",b:"Peroni",s:"Pale Lager",br:"Asahi (Peroni)",n:"Crisp, blue-labeled, and Italy's most recognizable beer since 1846."},
-    DK:{c:"Denmark",b:"Carlsberg",s:"Pale Lager",br:"Carlsberg",n:"\u201cProbably the best beer in the world\u201d since 1847, brewed in Copenhagen."},
-    SE:{c:"Sweden",b:"Norrlands Guld",s:"Lager",br:"Carlsberg Sverige",n:"A golden lager from the north that's Sweden's top-selling beer."},
-    NO:{c:"Norway",b:"Ringnes",s:"Pale Lager",br:"Ringnes",n:"Oslo's own since 1876, and Norway's most familiar beer label."},
-    FI:{c:"Finland",b:"Karhu",s:"Lager",br:"Sinebrychoff",n:"\u201cKarhu\u201d means bear \u2014 Finland's iconic, easy-drinking lager."},
-    IS:{c:"Iceland",b:"Vi\u00f0king Gylltur",s:"Lager",br:"\u00d6lger\u00f0in Egill Skallagr\u00edmsson",n:"A staple since beer was legalized in Iceland in 1989."},
-    PL:{c:"Poland",b:"Tyskie",s:"Pale Lager",br:"Kompania Piwowarska",n:"Brewed in Tychy since 1629, and Poland's best-selling beer today."},
-    CZ:{c:"Czechia",b:"Pilsner Urquell",s:"Pilsner",br:"Pilsner Urquell",n:"The original pilsner, brewed in Plze\u0148 since 1842 \u2014 every golden lager traces back here."},
-    AT:{c:"Austria",b:"Stiegl",s:"Lager",br:"Stieglbrauerei",n:"Salzburg's own since 1492, and Austria's largest independent brewery."},
-    CH:{c:"Switzerland",b:"Feldschl\u00f6sschen",s:"Lager",br:"Feldschl\u00f6sschen",n:"Brewed since 1876, with the country's most recognizable beer castle on the label."},
-    RU:{c:"Russia",b:"Baltika",s:"Pale Lager",br:"Baltika Breweries",n:"Founded in 1990 in St. Petersburg, now Russia's dominant brewer."},
-    UA:{c:"Ukraine",b:"Obolon",s:"Pale Lager",br:"Obolon",n:"Kyiv's own since 1980, and one of Ukraine's most familiar labels."},
-    RO:{c:"Romania",b:"Ursus",s:"Pale Lager",br:"Ursus Breweries",n:"\u201cUrsus\u201d means bear \u2014 brewed in Cluj since 1878 and Romania's top seller."},
-    BG:{c:"Bulgaria",b:"Kamenitza",s:"Pale Lager",br:"Kamenitza AD",n:"Brewed in Plovdiv since 1881, a Bulgarian household name."},
-    GR:{c:"Greece",b:"Mythos",s:"Pale Lager",br:"Olympic Brewery",n:"Launched in 1997 and quickly became the taverna default."},
-    HU:{c:"Hungary",b:"Dreher",s:"Lager",br:"Dreher",n:"A Hungarian brewing name dating back to the 1800s."},
-    HR:{c:"Croatia",b:"O\u017eujsko",s:"Pale Lager",br:"Zagreba\u010dka Pivovara",n:"Named for the month of its 1892 launch \u2014 O\u017eujsko is Croatia's favorite."},
-    RS:{c:"Serbia",b:"Jelen",s:"Pale Lager",br:"Apatinska Pivara",n:"\u201cJelen\u201d means deer \u2014 Serbia's best-selling beer brand."},
-    SK:{c:"Slovakia",b:"Zlat\u00fd Ba\u017eant",s:"Pale Lager",br:"Heineken Slovensko",n:"\u201cGolden Pheasant,\u201d brewed in Hurbanovo since 1969."},
-    SI:{c:"Slovenia",b:"Uni\u00f3n",s:"Pilsner",br:"Pivovarna Uni\u00f3n",n:"Ljubljana's own since 1864, still brewed at the same site."},
-    LT:{c:"Lithuania",b:"\u0160vyturys",s:"Pale Lager",br:"\u0160vyturys-Utenos Alus",n:"Brewed in the port city of Klaip\u0117da since 1784."},
-    LV:{c:"Latvia",b:"Aldaris",s:"Pale Lager",br:"Aldaris",n:"Riga's historic brewery, pouring since 1865."},
-    EE:{c:"Estonia",b:"Saku",s:"Pale Lager",br:"Saku \u00d5lletehas",n:"Estonia's biggest brewer, based just outside Tallinn since 1820."},
-    LU:{c:"Luxembourg",b:"Bofferding",s:"Pale Lager",br:"Brasserie Nationale",n:"Family-brewed in Bascharage since 1764."},
-    MT:{c:"Malta",b:"Cisk",s:"Pale Lager",br:"Farsons",n:"Named after a WWI brewer, Cisk Lager is Malta's national drink."},
-    CY:{c:"Cyprus",b:"Keo",s:"Pale Lager",br:"Keo Ltd",n:"Brewed in Limassol since 1951, and Cyprus's best-known label."},
-    TR:{c:"T\u00fcrkiye",b:"Efes Pilsen",s:"Pilsner",br:"Anadolu Efes",n:"Named after the ancient city of Ephesus; T\u00fcrkiye's top-selling beer."},
-
-    ZA:{c:"South Africa",b:"Castle Lager",s:"Pale Lager",br:"SAB",n:"Brewed since 1895, and still the beer most South Africans call \u201ca castle.\u201d"},
-    NG:{c:"Nigeria",b:"Star Lager",s:"Pale Lager",br:"Nigerian Breweries",n:"West Africa's oldest brewed beer, pouring since 1949."},
-    KE:{c:"Kenya",b:"Tusker",s:"Pale Lager",br:"East African Breweries",n:"Named for an elephant that killed the brewery's co-founder \u2014 now Kenya's icon."},
-    ET:{c:"Ethiopia",b:"St. George",s:"Pale Lager",br:"BGI Ethiopia",n:"Ethiopia's oldest brewery, brewing since 1922 and named for the country's patron saint."},
-    GH:{c:"Ghana",b:"Club Beer",s:"Pale Lager",br:"Accra Brewery",n:"Ghana's original lager, brewed since 1931."},
-    TZ:{c:"Tanzania",b:"Safari Lager",s:"Pale Lager",br:"Tanzania Breweries",n:"A crisp everyday lager and one of Tanzania's most familiar labels."},
-    UG:{c:"Uganda",b:"Nile Special",s:"Pale Lager",br:"Nile Breweries",n:"Brewed on the banks of the Nile since 1954 and a Ugandan point of pride."},
-    ZM:{c:"Zambia",b:"Mosi",s:"Pale Lager",br:"Zambian Breweries",n:"Named after Mosi-oa-Tunya (Victoria Falls) \u2014 Zambia's favorite."},
-    ZW:{c:"Zimbabwe",b:"Zambezi",s:"Pale Lager",br:"Delta Beverages",n:"Named for the river, and Zimbabwe's leading clear lager."},
-    NA:{c:"Namibia",b:"Windhoek Lager",s:"Pale Lager",br:"Namibia Breweries",n:"Brewed to German purity standards \u2014 a lasting legacy of Namibia's colonial history."},
-    CM:{c:"Cameroon",b:"33 Export",s:"Pale Lager",br:"Soci\u00e9t\u00e9 des Brasseries du Cameroun",n:"Cameroon's most popular beer, sold since the 1950s."},
-    SN:{c:"Senegal",b:"Gazelle",s:"Pale Lager",br:"Brasseries de l'Ouest Africain",n:"A light lager that's been Senegal's go-to since the 1930s."},
-    CI:{c:"C\u00f4te d'Ivoire",b:"Flag",s:"Pale Lager",br:"Brassivoire",n:"A long-running Ivorian favorite found in nearly every maquis."},
-    MA:{c:"Morocco",b:"Casablanca",s:"Pale Lager",br:"Soci\u00e9t\u00e9 des Brasseries du Maroc",n:"Named after the city, and Morocco's most recognized local beer."},
-    EG:{c:"Egypt",b:"Stella",s:"Pale Lager",br:"Al Ahram Beverages",n:"Brewed since 1897 \u2014 no relation to the Belgian Stella, but just as beloved locally."},
-    RW:{c:"Rwanda",b:"Primus",s:"Pale Lager",br:"Bralirwa",n:"Rwanda's original lager, brewed since 1959."},
-    MZ:{c:"Mozambique",b:"2M",s:"Pale Lager",br:"Cervejas de Mo\u00e7ambique",n:"The single most recognized beer brand in Mozambique."},
-    BW:{c:"Botswana",b:"St. Louis Lager",s:"Pale Lager",br:"Kgalagadi Breweries",n:"Botswana's homegrown lager, brewed in Gaborone."},
-
-    CN:{c:"China",b:"Tsingtao",s:"Pale Lager",br:"Tsingtao Brewery",n:"Brewed since 1903 in a former German concession \u2014 China's most exported beer."},
-    JP:{c:"Japan",b:"Asahi Super Dry",s:"Dry Lager",br:"Asahi Breweries",n:"The 1987 launch that invented the crisp \u201ckarakuchi\u201d dry-beer category."},
-    KR:{c:"South Korea",b:"Cass",s:"Pale Lager",br:"Oriental Brewery",n:"South Korea's current best-seller, a light, fizzy soju-and-beer bar staple."},
-    IN:{c:"India",b:"Kingfisher",s:"Pale Lager",br:"United Breweries",n:"\u201cThe king of good times\u201d since 1978 \u2014 India's most exported beer."},
-    TH:{c:"Thailand",b:"Singha",s:"Pale Lager",br:"Boon Rawd",n:"Thailand's first beer, brewed by Boon Rawd since 1933 and named after a mythical lion."},
-    VN:{c:"Vietnam",b:"Bia Sa\u00ecg\u00f2n",s:"Pale Lager",br:"Sabeco",n:"Vietnam's most-consumed beer, poured over ice in bia h\u01a1i corners nationwide."},
-    PH:{c:"Philippines",b:"San Miguel Pale Pilsen",s:"Pilsner",br:"San Miguel Corporation",n:"Brewed since 1890, and one of Southeast Asia's most exported beers."},
-    ID:{c:"Indonesia",b:"Bintang",s:"Pale Lager",br:"Multi Bintang",n:"\u201cStar\u201d beer, brewed since 1929 and Indonesia's most recognized label."},
-    MY:{c:"Malaysia",b:"Tiger Beer",s:"Pale Lager",br:"Heineken Malaysia",n:"Brewed since 1932, and one of Southeast Asia's most iconic exports."},
-    SG:{c:"Singapore",b:"Tiger Beer",s:"Pale Lager",br:"Asia Pacific Breweries",n:"Singapore's most famous beer export, brewed since 1932."},
-    LA:{c:"Laos",b:"Beerlao",s:"Pale Lager",br:"Lao Brewery Company",n:"Made with local jasmine rice, and a point of national pride."},
-    KH:{c:"Cambodia",b:"Angkor Beer",s:"Pale Lager",br:"Cambrew",n:"Named for the temples, and Cambodia's most popular local beer."},
-    MM:{c:"Myanmar",b:"Myanmar Beer",s:"Pale Lager",br:"Myanmar Brewery",n:"Brewed in Yangon since 1995, and the country's leading lager."},
-    NP:{c:"Nepal",b:"Everest",s:"Pale Lager",br:"Gorkha Brewery",n:"Named for the mountain \u2014 a familiar sight in Kathmandu bars."},
-    LK:{c:"Sri Lanka",b:"Lion Lager",s:"Pale Lager",br:"Lion Brewery",n:"Brewed since 1881 and Sri Lanka's most established beer."},
-    MN:{c:"Mongolia",b:"Chinggis",s:"Pale Lager",br:"APU Company",n:"Named for Genghis Khan, and Mongolia's flagship beer."},
-    KZ:{c:"Kazakhstan",b:"Derbes",s:"Pale Lager",br:"Efes Kazakhstan",n:"One of Kazakhstan's most widely poured local lagers."},
-    IL:{c:"Israel",b:"Goldstar",s:"Amber Lager",br:"Tempo Beer Industries",n:"A slightly darker, maltier lager that's been an Israeli favorite since 1954."},
-    PK:{c:"Pakistan",b:"Murree",s:"Lager",br:"Murree Brewery",n:"Founded in 1860, one of the oldest breweries in Asia, still brewing today."},
-
-    AU:{c:"Australia",b:"Victoria Bitter",s:"Lager",br:"Carlton & United Breweries",n:"\u201cVB\u201d has been Australia's default counter beer since 1854."},
-    NZ:{c:"New Zealand",b:"Monteith's Black",s:"Dark Beer",br:"Monteith's",n:"A dark beer from Monteith's, brewed in Greymouth on New Zealand's West Coast."},
-    FJ:{c:"Fiji",b:"Fiji Bitter",s:"Lager",br:"Carlton Brewery Fiji",n:"Brewed in Suva, and the beer most associated with a Fijian night out."},
-    PG:{c:"Papua New Guinea",b:"SP Lager",s:"Pale Lager",br:"South Pacific Brewery",n:"Brewed since 1952 and universally known simply as \u201cSP.\u201d"}
-  };
+  // ---------- Beer data: loaded from beers.js (edit that file to change defaults) ----------
+  var BEERS = window.BEERS || {};
+  if(!window.BEERS){
+    document.addEventListener("DOMContentLoaded", function(){
+      var d = document.createElement("div");
+      d.style.cssText = "background:#7a1f1f;color:#fff;padding:10px 14px;font:14px sans-serif;";
+      d.textContent = "Couldn\u2019t load beers.js, so the default beers are missing. Check that beers.js is next to index.html and has no typos.";
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  }
 
   var TOTAL_CURATED = Object.keys(BEERS).length;
   document.getElementById('stat-total').textContent = TOTAL_CURATED + '+';
