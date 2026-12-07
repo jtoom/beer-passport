@@ -54,7 +54,7 @@ window.BEERS = {
     FI:{c:"Finland",b:"Karhu",s:"Lager",br:"Sinebrychoff",n:"\u201cKarhu\u201d means bear \u2014 Finland's iconic, easy-drinking lager."},
     IS:{c:"Iceland",b:"Vi\u00f0king Gylltur",s:"Lager",br:"\u00d6lger\u00f0in Egill Skallagr\u00edmsson",n:"A staple since beer was legalized in Iceland in 1989."},
     PL:{c:"Poland",b:"Tyskie",s:"Pale Lager",br:"Kompania Piwowarska",n:"Brewed in Tychy since 1629, and Poland's best-selling beer today."},
-    CZ:{c:"Czechia",b:"Pilsner Urquell",s:"Pilsner",br:"Pilsner Urquell",n:"The original pilsner, brewed in Plze\u0148 since 1842 \u2014 every golden lager traces back here."},
+    CZ:{c:"Czechia",b:"Budvar",s:"Pale Larger",br:"Budweiser Budvar Original is a classic, full-flavoured Czech pale lager brewed in České Budějovice, Czech Republic."},
     AT:{c:"Austria",b:"Stiegl",s:"Lager",br:"Stieglbrauerei",n:"Salzburg's own since 1492, and Austria's largest independent brewery."},
     CH:{c:"Switzerland",b:"Feldschl\u00f6sschen",s:"Lager",br:"Feldschl\u00f6sschen",n:"Brewed since 1876, with the country's most recognizable beer castle on the label."},
     RU:{c:"Russia",b:"Baltika",s:"Pale Lager",br:"Baltika Breweries",n:"Founded in 1990 in St. Petersburg, now Russia's dominant brewer."},
