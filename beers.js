@@ -96,7 +96,7 @@ window.BEERS = {
 
     CN:{c:"China",b:"Tsingtao",s:"Pale Lager",br:"Tsingtao Brewery",n:"Brewed since 1903 in a former German concession \u2014 China's most exported beer."},
     JP:{c:"Japan",b:"Asahi Super Dry",s:"Dry Lager",br:"Asahi Breweries",n:"The 1987 launch that invented the crisp \u201ckarakuchi\u201d dry-beer category."},
-    KR:{c:"South Korea",b:"Cass",s:"Pale Lager",br:"Oriental Brewery",n:"South Korea's current best-seller, a light, fizzy soju-and-beer bar staple."},
+    KR:{c:"South Korea",b:"Sudo",s:"Pale Lager",br:"Pinnacle Drinks",n:"Clean cracker malt, light sweetness, crisp finish, with occasional hints of citrus/lemon"},
     IN:{c:"India",b:"Kingfisher",s:"Pale Lager",br:"United Breweries",n:"\u201cThe king of good times\u201d since 1978 \u2014 India's most exported beer."},
     TH:{c:"Thailand",b:"Singha",s:"Pale Lager",br:"Boon Rawd",n:"Thailand's first beer, brewed by Boon Rawd since 1933 and named after a mythical lion."},
     VN:{c:"Vietnam",b:"Bia Sa\u00ecg\u00f2n",s:"Pale Lager",br:"Sabeco",n:"Vietnam's most-consumed beer, poured over ice in bia h\u01a1i corners nationwide."},
